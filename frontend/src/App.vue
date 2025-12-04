@@ -1,7 +1,7 @@
-<script setup>
+<!-- <script setup>
 import HelloWorld from "./components/HelloWorld.vue";
 import TheWelcome from "./components/TheWelcome.vue";
-</script>
+</script> -->
 
 <template>
     <RouterView />

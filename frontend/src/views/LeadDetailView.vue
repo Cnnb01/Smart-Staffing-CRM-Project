@@ -57,35 +57,6 @@
                 </div>
 
                 <div class="bg-white shadow rounded-lg p-6">
-                    <h2 class="text-xl font-bold text-gray-800 mb-4">
-                        Audit History
-                    </h2>
-                    <div v-if="auditLogs.length > 0" class="space-y-3">
-                        <div
-                            v-for="log in auditLogs"
-                            :key="log.id"
-                            class="p-3 bg-gray-50 rounded border border-gray-100"
-                        >
-                            <p class="text-sm font-semibold">
-                                {{ log.action }} by {{ log.user }}
-                            </p>
-                            <p class="text-xs text-gray-500">
-                                {{ new Date(log.timestamp).toLocaleString() }}
-                            </p>
-                            <p
-                                v-if="log.changes"
-                                class="text-xs text-red-700 mt-1"
-                            >
-                                Changed: {{ JSON.stringify(log.changes) }}
-                            </p>
-                        </div>
-                    </div>
-                    <p v-else class="text-gray-400 italic">
-                        No audit history recorded.
-                    </p>
-                </div>
-
-                <div class="bg-white shadow rounded-lg p-6">
                     <div class="flex justify-between items-center mb-4">
                         <h2 class="text-xl font-bold text-gray-800">
                             Notes & History
