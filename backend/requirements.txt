@@ -1,0 +1,9 @@
+Django>=4.0
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+django-filter
+psycopg2-binary
+celery
+redis
+python-dotenv

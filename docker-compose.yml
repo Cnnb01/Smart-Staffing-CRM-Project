@@ -1,0 +1,51 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+  db:
+    image: postgres:13
+    environment:
+      - POSTGRES_DB=smartstaffing
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+
+  redis:
+    image: redis:alpine
+    # ports:
+    #   - "6379:6379" # Only needed for local testing/monitoring
+
+  celery_worker:
+    build:
+      context: ./backend # Use your existing Dockerfile context
+      dockerfile: Dockerfile
+    command: celery -A core worker -l info # Command to start the Celery worker
+    volumes:
+      - ./backend:/app
+    environment:
+      - DJANGO_SETTINGS_MODULE=core.settings
+      # Ensure Celery can find and connect to Redis
+      - C_FORCE_ROOT=true # Recommended if running Celery as root in Docker
+      # ADD THIS LINE: Explicitly define the broker URL here
+      # - CELERY_BROKER_URL=redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+      - backend
